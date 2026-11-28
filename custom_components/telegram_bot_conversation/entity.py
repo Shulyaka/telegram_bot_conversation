@@ -328,18 +328,19 @@ class TelegramChatHandler:
             current_conversation.draft_cancel()
         current_conversation.draft_cancel = None
 
+        current_draft = current_conversation.draft
         if draft:
             message = (
                 (
-                    current_conversation.draft["content"]
+                    current_draft["content"]
                     or (
-                        current_conversation.draft["thinking_content"]
+                        current_draft["thinking_content"]
                         if self.config[CONF_THOUGHTS]
                         else ""
                     )
                     or ""
                 )
-                if current_conversation.draft
+                if current_draft
                 else ""
             )
 
@@ -379,6 +380,13 @@ class TelegramChatHandler:
 
         try:
             async with current_conversation.send_lock:
+                if draft and (
+                    current_draft is None
+                    or current_conversation.draft is not current_draft
+                ):
+                    # Formatting or a previous send may outlive this response.
+                    return messages
+
                 if (
                     not draft
                     and current_conversation.sent_drafts is not None
