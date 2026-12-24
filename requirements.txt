@@ -2,7 +2,7 @@ colorlog==6.12.0
 # Bootstrap selects the matching release or the package from the HA git revision.
 pytest-homeassistant
 pytest-cov>=7.1.0
-mypy>=2.4.1
+mypy>=2.5.0
 pydantic>=2.14.4
 prek>=0.5.11
 types-aiofiles>=25.1.0.20261107
